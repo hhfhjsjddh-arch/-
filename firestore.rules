@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasOnlyAllowedFields(allowed) {
+      return request.resource.data.keys().hasOnly(allowed);
+    }
+
+    function hasAllRequiredFields(required) {
+      return request.resource.data.keys().hasAll(required);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidUserProfile(data, userId) {
+      let allowed = [
+        'uid', 'studentName', 'dailyHours', 'selectedGrade', 'xpPoints',
+        'completedLessonIds', 'completedLabIds', 'capturedFlags',
+        'solvedSimulationIds', 'examsCompletedCount', 'totalCorrectAnswers',
+        'scenarioCompleted', 'bestQuizScore', 'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed)
+        && hasAllRequiredFields(allowed)
+        && data.uid == userId
+        && isValidString(data.studentName, 0, 80)
+        && data.dailyHours is int && data.dailyHours >= 1 && data.dailyHours <= 4
+        && (data.selectedGrade == 'grade_1' || data.selectedGrade == 'grade_2')
+        && data.xpPoints is int && data.xpPoints >= 0 && data.xpPoints <= 100000
+        && data.completedLessonIds is list && data.completedLessonIds.size() <= 50
+        && data.completedLabIds is list && data.completedLabIds.size() <= 50
+        && data.capturedFlags is list && data.capturedFlags.size() <= 50
+        && data.solvedSimulationIds is list && data.solvedSimulationIds.size() <= 50
+        && data.examsCompletedCount is int && data.examsCompletedCount >= 0 && data.examsCompletedCount <= 10000
+        && data.totalCorrectAnswers is int && data.totalCorrectAnswers >= 0 && data.totalCorrectAnswers <= 50000
+        && data.scenarioCompleted is bool
+        && data.bestQuizScore is int && data.bestQuizScore >= -1 && data.bestQuizScore <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStudyTask(data, userId) {
+      let allowed = [
+        'title', 'category', 'dayTag', 'completed', 'custom',
+        'userId', 'createdAt', 'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowed)
+        && hasAllRequiredFields(allowed)
+        && data.userId == userId
+        && isValidString(data.title, 1, 200)
+        && isValidString(data.category, 1, 60)
+        && isValidString(data.dayTag, 1, 40)
+        && data.completed is bool
+        && data.custom is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId) {
+      let allowed = [
+        'text', 'fromUser', 'modelTier', 'roleId', 'badgeLabel', 'userId', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowed)
+        && hasAllRequiredFields(allowed)
+        && data.userId == userId
+        && isValidString(data.text, 1, 15000)
+        && data.fromUser is bool
+        && (data.modelTier == 'fast' || data.modelTier == 'general' || data.modelTier == 'reasoning')
+        && (data.roleId == 'tutor' || data.roleId == 'soc_analyst' || data.roleId == 'ctf_coach')
+        && isValidString(data.badgeLabel, 0, 100)
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.createdAt <= request.time
+        && request.resource.data.updatedAt <= request.time;
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt <= request.time;
+      allow delete: if isOwner(userId);
+
+      match /tasks/{taskId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidStudyTask(request.resource.data, userId)
+          && request.resource.data.createdAt <= request.time
+          && request.resource.data.updatedAt <= request.time;
+        allow update: if isOwner(userId)
+          && isValidStudyTask(request.resource.data, userId)
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt <= request.time;
+        allow delete: if isOwner(userId);
+      }
+
+      match /chatMessages/{messageId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidChatMessage(request.resource.data, userId)
+          && request.resource.data.createdAt <= request.time;
+        allow update: if false;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

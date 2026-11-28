@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-add16c83-b91e-45f5-9382-5773b0964753</string>
+    <string name="recaptcha_site_key" translatable="false">6LemKjcuAAAAAAd2xpzmcXDOFmsIPJWfkhwYlDY2</string>
+</resources>

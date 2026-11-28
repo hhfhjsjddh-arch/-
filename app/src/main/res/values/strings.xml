@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">ذاكرها صح</string>
+    <string name="subject_subtitle">شبكات وأمن معلومات • الصف الثاني التكنولوجيا التطبيقية</string>
+    <string name="unit_title">Unit 9: Routing Concepts &amp; IP Addresses</string>
+    <string name="onboarding_name_label">اكتب اسمك يا بطل</string>
+    <string name="onboarding_name_placeholder">مثال: أحمد محمد</string>
+    <string name="onboarding_name_error">من فضلك اكتب اسمك الأول عشان نجهزلك خطتك</string>
+    <string name="onboarding_hours_question">كام ساعة تقدر تذاكر في اليوم؟</string>
+    <string name="hours_one">ساعة واحدة</string>
+    <string name="hours_two">ساعتان</string>
+    <string name="hours_three">3 ساعات</string>
+    <string name="hours_four">4 ساعات</string>
+    <string name="onboarding_start_btn">حفظ وإنشاء خطتي الذكية</string>
+    <string name="smart_onboarding_badge">البداية الذكية</string>
+    <string name="smart_onboarding_heading">جهّز خطتك الدراسية الذكية</string>
+    <string name="smart_onboarding_desc">اكتب اسمك وحدد ساعات مذاكرتك اليومية لنبني لك خطة مخصصة ونحفظها تلقائياً.</string>
+    <string name="smart_onboarding_grade_label">اختر صفك الدراسي</string>
+    <string name="smart_onboarding_preview_title">معاينة خطتك الذكية المخصصة</string>
+    <string name="smart_onboarding_back_btn">العودة</string>
+    <string name="dashboard_smart_plan_title">الخطة الذكية لمذاكرتك</string>
+    <string name="dashboard_start_lessons">ابدأ المذاكرة</string>
+    <string name="dashboard_start_quiz">اختبر نفسك</string>
+    <string name="lessons_title">دروس Unit 9</string>
+    <string name="lesson_complete_btn">تمت المذاكرة +10 XP</string>
+    <string name="lesson_completed_badge">تمت المذاكرة ✓</string>
+    <string name="quiz_title">اختبار Unit 9 التفاعلي</string>
+    <string name="quiz_correct_msg">عاش يا وحش! +10 XP 🎉</string>
+    <string name="quiz_next_btn">السؤال التالي</string>
+    <string name="quiz_finish_btn">عرض النتيجة</string>
+    <string name="quiz_retry_btn">إعادة الاختبار</string>
+    <string name="quiz_back_dashboard">العودة للرئيسية</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "ذاكرها صح",
+  "description": "تطبيق تعليمي تفاعلي لمادة شبكات وأمن المعلومات (Unit 9: Routing Concepts and IP addresses) في مدارس التكنولوجيا التطبيقية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
